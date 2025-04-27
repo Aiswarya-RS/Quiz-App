@@ -36,15 +36,15 @@ Open `index.html` in your favorite browser.
 ## 🗂 Project Structure
 
 ```
-quiz-app/
-├── index.html
-├── style.css
-├── app.js
-├── assets/
-│   └── images/
-│       ├── quick-screen.png
-│       └── final-score-screen.png
-└── README.md
+📁 quiz-app/
+├── 📄 index.html
+├── 📄 style.css
+├── 📄 app.js
+├── 📁 assets/
+│   └── 📁 images/
+│       ├── 📸 quick-screen.png
+│       └── 📸 final-score-screen.png
+└── 📄 README.md
 ```
 
 ## ✨ Technologies Used
@@ -52,6 +52,10 @@ quiz-app/
 - **HTML5**
 - **CSS3** (with Responsive Design)
 - **JavaScript (ES6)**
+
+## ✨ Live Demo
+
+👉 [Live Preview Here](https://codewithshambhu.github.io/quiz-app/)
 
 ## 📜 License
 
