@@ -1,0 +1,171 @@
+:root {
+    --primary-color: #004E64;
+    --secondary-color: #247BA0;
+    --tritary-color: #E8F1F2;
+    --ascent-color: #6A8E7F;
+    --additional-color: #73956F;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    color: var(--tritary-color);
+}
+
+body {
+    margin-top: 50px;
+    display: flex;
+    justify-content: center;
+    background-color: var(--primary-color);
+    padding: 20px;
+}
+
+#quizApp {
+    padding: 40px 30px;
+    border: 1px solid var(--tritary-color);
+    border-radius: 20px;
+    width: 100%;
+    max-width: 600px;
+    background-color: var(--secondary-color);
+    display: flex;
+    flex-direction: column;
+}
+
+h1 {
+    text-align: center;
+    font-size: 32px;
+}
+
+#score {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin: 20px 0 0 0;
+    font-weight: bolder;
+    font-size: 16px;
+}
+
+#score p {
+    border: 1px solid var(--tritary-color);
+    border-radius: 7px;
+    padding: 5px 15px;
+    font-size: 14px;
+}
+
+#question {
+    font-size: 26px;
+    margin: 20px 0;
+    text-align: center;
+}
+
+.optionItems {
+    margin-top: 12px;
+    border: 1px solid var(--tritary-color);
+    padding: 12px 10px;
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: center;
+}
+
+.optionItems:hover {
+    background-color: var(--additional-color);
+}
+
+#next, #restart {
+    align-self: center;
+    color: var(--secondary-color);
+    font-size: 16px;
+    font-weight: 700;
+    padding: 10px 30px;
+    border-radius: 10px;
+    margin-top: 30px;
+    cursor: pointer;
+    background-color: var(--tritary-color);
+    border: none;
+    box-shadow: 2px 4px 10px -1px black;
+}
+
+.correct {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.wrong {
+    background-color: #f44336;
+    color: white;
+}
+
+/* --------------------------- */
+/* Mobile Responsive Styling 📱 */
+/* --------------------------- */
+@media (max-width: 768px) {
+    #quizApp {
+        padding: 30px 20px;
+        width: 90%;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    #score {
+        font-size: 14px;
+    }
+
+    #score p {
+        padding: 5px 10px;
+        font-size: 12px;
+    }
+
+    #question {
+        font-size: 22px;
+    }
+
+    .optionItems {
+        font-size: 16px;
+        padding: 10px;
+    }
+
+    #next, #restart {
+        font-size: 14px;
+        padding: 8px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    #quizApp {
+        padding: 20px 15px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    #question {
+        font-size: 20px;
+    }
+
+    .optionItems {
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    #score {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    #score p {
+        width: 100%;
+        text-align: center;
+    }
+
+    #next, #restart {
+        font-size: 13px;
+        padding: 8px 16px;
+    }
+}
