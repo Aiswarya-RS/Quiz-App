@@ -55,7 +55,7 @@ Open `index.html` in your favorite browser.
 
 ## ✨ Live Demo
 
-👉 [Live Preview Here](https://codewithshambhu.github.io/quiz-app/)
+👉 [Live Preview Here](https://codewithshambhu.github.io/Quiz-App/)
 
 ## 📜 License
 
