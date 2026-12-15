@@ -1,0 +1,37 @@
+name: Quiz App CI Pipeline
+
+# Trigger the workflow when code is pushed
+# or when a Pull Request is created for main
+
+on:
+  push:
+    branches:
+      - feature/ci-cd
+
+  pull_request:
+    branches:
+      - main
+
+# Define the jobs
+jobs:
+
+  test:
+    name: Run Quiz Application Tests
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # Step 1: Download repository code
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      # Step 2: Install Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Step 3: Execute automated tests
+      - name: Run Automated Tests
+        run: npm test
