@@ -1,37 +1,68 @@
-name: Quiz App CI Pipeline
-
-# Trigger the workflow when code is pushed
-# or when a Pull Request is created for main
+name: Quiz App CI/CD Pipeline
 
 on:
   push:
     branches:
       - feature/ci-cd
+      - main
 
   pull_request:
     branches:
       - main
 
-# Define the jobs
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
 jobs:
 
+  # Continuous Integration
   test:
-    name: Run Quiz Application Tests
-
+    name: Run Automated Tests
     runs-on: ubuntu-latest
 
     steps:
-
-      # Step 1: Download repository code
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      # Step 2: Install Node.js
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      # Step 3: Execute automated tests
       - name: Run Automated Tests
         run: npm test
+
+  # Continuous Deployment
+  deploy:
+    name: Deploy Quiz App to GitHub Pages
+
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    needs: test
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Website Files
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
