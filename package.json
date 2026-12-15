@@ -1,0 +1,10 @@
+
+{
+  "name": "quiz-app",
+  "version": "1.0.0",
+  "description": "Quiz Application with CI/CD using GitHub Actions",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
